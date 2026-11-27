@@ -1,412 +1,699 @@
 body {
-  font-family: 'Roboto', sans-serif;
-  background: #F6F7FF;
-}
-.hospital-page {
-  font-family: Arial, sans-serif;
-  color: #222;
+  font-family: "Roboto", sans-serif;
+  background: #f6f7ff;
 }
 
-/* ✅ Banner Section */
-.hospital-banner {
+.hp-page {
+  --indigo: #525fe1;
+  --indigo-deep: #343fb8;
+  --indigo-tint: rgba(82, 95, 225, 0.09);
+  --indigo-line: rgba(82, 95, 225, 0.16);
+  --orange: #f86f03;
+  --orange-deep: #e05f00;
+  --ink: #171a3a;
+  --muted: #5f6381;
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgba(52, 63, 184, 0.06),
+    0 12px 32px -12px rgba(52, 63, 184, 0.22);
+
+  font-family: "Roboto", Arial, sans-serif;
+  color: var(--ink);
+  padding-bottom: 80px;
+}
+
+.hp-container {
   width: 100%;
-  height: 332px;
-  display: flex;
-  align-items: center;
-  padding: 20px 50px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
   box-sizing: border-box;
-
-  /* ✅ Gradient + Background Image */
-  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.51) 100%),
-              url("../assets/about-banner2.png");
-
-  background-position: center;  
-  background-repeat: no-repeat;      
-  background-size: cover;      
-  background-attachment: scroll;   
 }
 
-.hos-banner-content {
+/* ---------- Banner ---------- */
+.hp-banner {
+  display: flex;
+  align-items: center;
+  min-height: 380px;
+  padding: 40px 0 110px;
+  box-sizing: border-box;
+  background: linear-gradient(
+      100deg,
+      rgba(10, 12, 40, 0.94) 0%,
+      rgba(36, 44, 138, 0.62) 55%,
+      rgba(10, 12, 40, 0.35) 100%
+    ),
+    url("../assets/about-banner2.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hp-banner .hp-container {
+  width: 100%;
+}
+
+.hp-banner-content {
+  max-width: 720px;
   color: #fff;
-  text-align: left;
-  max-width: 90%;
-  line-height: 1.4;
-  margin-left: 70px;
 }
 
-.hos-banner-content h1 {
-  color: #FFF;
-  font-family: Roboto, sans-serif;
-  font-size: 62px;
+.hp-banner-content h1 {
+  margin: 0 0 14px;
+  font-size: clamp(36px, 5.4vw, 64px);
   font-weight: 600;
-  margin-bottom: 5px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-.hos-banner-content p {
-line-height: 1.6;
-  max-width: 700px;
-  margin-top: 0;
-  color: #FFF;
-  font-family: Roboto;
+.hp-banner-content p {
+  margin: 0;
+  max-width: 600px;
   font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
 }
 
-/* ✅ Header Section */
-.partners-header {
-  margin-top: 50px;
-  width: calc(100% -240px);
-  margin-left: 120px;
-  margin-right: 120px;
+/* ---------- Floating finder ---------- */
+.hp-finder {
+  position: relative;
+  z-index: 2;
+  margin-top: -72px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #fff;
+  border-radius: 24px;
+  box-shadow: 0 24px 60px -20px rgba(36, 44, 138, 0.35),
+    0 2px 6px rgba(36, 44, 138, 0.06);
 }
 
-.partners-header div {
-  flex: 1;
-  padding-right: 120px;
+.hp-finder-row {
+  display: flex;
+  gap: 14px;
 }
 
-.partners-header h2 {
-  color: #000;
-  font-family: Roboto;
-  font-size: 36px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  margin-bottom: 10px;
-}
-
-.partners-header p {
-  color: rgba(0, 0, 0, 0.50);
-  font-family: Roboto;
-  font-size: 18px;
-  max-width: 800px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.hos-buttons-wrapper {
-  margin-top: 18px;
-  width: calc(100% - 240px);
-  margin-left: 120px;
-  margin-right: 120px;
+.hp-search,
+.hp-select {
   display: flex;
   align-items: center;
-  gap: 20px;
-  overflow-x: auto;
-  flex-wrap: nowrap;
-}
-.hos-all-news-buttons {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  flex-wrap: nowrap;
-  -ms-overflow-style: none;
-  padding-bottom: 5px;
-   cursor: grab;
-}
-.hos-all-news-buttons::-webkit-scrollbar {
-  display: none;
-}
-.hos-all-news-buttons.dragging {
-  cursor: grabbing;
-}
-.hos-news-buttons {
-  flex: 0 0 auto;
-  height: 50px;
-  padding: 14px 24px;
-  justify-content: center;
-  align-items: center;
-  border-radius: 80px;
-  background: rgba(232, 232, 232, 1);
-  display: flex;
-  border: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.hos-news-buttons.active {
-  background: rgba(82, 95, 225, 0.78);
-  color: white;
-}
-/* Country dropdown with icon inside */
-.country-box {
-  flex-shrink: 0;
-  width: 220px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  padding: 5px 10px;
-  gap: 6px;
-  cursor: pointer;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  gap: 12px;
+  height: 56px;
+  padding: 0 18px;
   background: #fff;
+  border: 1px solid var(--indigo-line);
+  border-radius: 14px;
+  color: var(--indigo);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.country-box select {
+.hp-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.hp-select {
+  flex: 0 0 240px;
+}
+
+.hp-search:focus-within,
+.hp-select:focus-within {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 4px rgba(82, 95, 225, 0.14);
+}
+
+.hp-search input,
+.hp-select select {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
   border: none;
   outline: none;
   background: transparent;
-  font-size: 15px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.hp-select select {
   cursor: pointer;
-  color: rgba(0, 0, 0, 0.50);
-  font-family: Roboto, sans-serif;
-  width: 100%;
 }
 
-.country-icon {
-  width: 24.222px;
-  height: 24.222px;
-  flex-shrink: 0;
-  aspect-ratio: 1/1;
+.hp-search input::placeholder {
+  color: rgba(23, 26, 58, 0.45);
 }
 
-/* ✅ Hospitals Grid */
-.hospitals-grid {
-  margin-top: 36px;
-  width: calc(100% -240px);
-  margin-left: 120px;
-  margin-right: 120px;
+.hp-search-clear {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--indigo-tint);
+  color: var(--indigo);
+  cursor: pointer;
+  font-size: 12px;
 }
 
-/* Hospital Card */
-.hospital-card {
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
+/* City chips */
+.hp-chips {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  cursor: grab;
+  -ms-overflow-style: none;
+}
+
+.hp-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.hp-chips.dragging {
+  cursor: grabbing;
+}
+
+.hp-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #eceefb;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.hp-chip:hover {
+  border-color: var(--indigo-line);
+  background: #e2e5fa;
+}
+
+.hp-chip.active {
+  background: var(--indigo);
+  color: #fff;
+}
+
+.hp-chip-count {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(23, 26, 58, 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.hp-chip.active .hp-chip-count {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- Heading ---------- */
+.hp-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.hp-heading h2 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.hp-heading p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.hp-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hp-sort select {
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hp-sort select:focus-visible {
+  outline: 3px solid rgba(82, 95, 225, 0.35);
+  outline-offset: 2px;
+}
+
+.hp-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0 18px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.hp-count strong {
+  color: var(--ink);
+}
+
+.hp-clear {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--indigo);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Grid ---------- */
+.hp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+/* ---------- Card ---------- */
+.hp-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 12px 16px 24px 16px;
-  gap: 10px;
-  border-radius: 18px;
-  background: rgba(82, 95, 225, 0.10);
+  padding: 10px;
+  background: var(--card);
+  border: 1px solid var(--indigo-line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: hp-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-.hospital-card img {
-  object-fit: cover;
+.hp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1px 2px rgba(52, 63, 184, 0.06),
+    0 24px 44px -14px rgba(52, 63, 184, 0.34);
+}
+
+@keyframes hp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hp-card-media {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.hp-card-media img {
   display: block;
-  height: 249px;
-  align-self: stretch;
-  aspect-ratio: 162/107;
-  border-radius: 9px;
-  margin-bottom: 8px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
 }
 
-/* Info section */
-.hospital-info {
-  padding: 10px;
+.hp-card:hover .hp-card-media img {
+  transform: scale(1.05);
 }
 
-.hospital-info h3 {
-  color: #000;
-  font-family: Roboto;
-  font-size: 24px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: normal;
-  margin-bottom: 8px;
-  margin-top: 0;
-  margin-left: -10px;
+.hp-card-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(10, 12, 40, 0.55), transparent);
+  pointer-events: none;
 }
 
-.hos-title-row {
-  display: flex;
-  justify-content: space-between;
+.hp-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  display: inline-flex;
   align-items: center;
-}
-
-.hos-profile-link {
-  color: #525FE1;
-  font-family: Roboto;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  margin-bottom: 5px;
-  margin-right: -10px;
-}
-
-.hos-special {
-  color: rgba(0, 0, 0, 0.75);
-  font-family: Roboto;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  margin-top: 0;
-  margin-left: -10px;
-  margin-bottom: 12px;
-}
-
-.hos-address {
-  color: #000;
-  font-family: Roboto;
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  margin-left: -10px;
-  margin-top: 0;
-  margin-bottom: 12px;
-}
-
-.hos-hours {
-  color: #000;
-  font-family: Roboto;
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 25px;
-  margin-left: -10px;
-  margin-top: 0;
-  margin-bottom: 12px;
-}
-
-.hos-web {
-  color: #000;
-  font-family: Roboto;
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 25px;
-  margin-left: -10px;
-}
-
-.neww {
-  margin-left: -10px;
-}
-
-/* .hospital-info a {
-  color: #3366cc;
-  text-decoration: none;
-} */
-
-/* Buttons row */
-.card-buttons {
-  display: flex;
-  margin-top: 10px;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 10px;
-}
-
-.btn-appointment {
-  color: #FFF;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
   font-size: 12px;
   font-weight: 600;
-  display: flex;
-  padding: 10px;
-  justify-content: center;
-  align-items: center;
-  border-radius: 5px;
-  background: #F86F03;
+}
+
+.hp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1fb35a;
+  box-shadow: 0 0 0 3px rgba(31, 179, 90, 0.22);
+}
+
+.hp-save {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
   border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
 }
 
-.btn-profile {
-  display: flex;
-  padding: 10px;
-  justify-content: center;
+.hp-save:hover {
+  transform: scale(1.08);
+}
+
+.hp-save.on {
+  color: #e5304f;
+}
+
+.hp-rating {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: inline-flex;
   align-items: center;
-  border-radius: 5px;
-  border: 1px solid #F86F03;
-  color: #F86F03;
+  gap: 6px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hp-rating svg {
+  color: #ffbf3c;
+}
+
+.hp-rating small {
   font-size: 12px;
-  font-weight: 600; 
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-/* Responsive */
+/* Card body */
+.hp-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 10px 10px;
+}
 
-@media (max-width: 1024px) {
-  .hos-banner-content,
-  .partners-header,
-  .hos-buttons-wrapper,
-  .hospitals-grid
-   {
-    width: 90%;
-    margin: 0 auto; 
-    padding: 20px;
+.hp-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hp-title-row h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.hp-verified {
+  margin-left: 8px;
+  vertical-align: -2px;
+  font-size: 16px;
+  color: var(--indigo);
+}
+
+.hp-profile-link {
+  flex-shrink: 0;
+  padding-top: 4px;
+  color: var(--indigo);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hp-profile-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-tags li {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--indigo-tint);
+  color: var(--indigo-deep);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.hp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 18px 0 22px;
+  padding: 16px 0 0;
+  border-top: 1px dashed var(--indigo-line);
+  list-style: none;
+}
+
+.hp-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.hp-meta svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--indigo);
+  font-size: 14px;
+}
+
+.hp-meta a {
+  color: var(--indigo);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.hp-meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Buttons */
+.hp-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.hp-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s, color 0.2s;
+}
+
+.hp-btn.primary {
+  border: none;
+  background: linear-gradient(135deg, #ff8a2b, var(--orange));
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(248, 111, 3, 0.7);
+}
+
+.hp-btn.primary:hover {
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  transform: translateY(-1px);
+}
+
+.hp-btn.ghost {
+  border: 1.5px solid var(--orange);
+  background: transparent;
+  color: var(--orange-deep);
+}
+
+.hp-btn.ghost:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.hp-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Keyboard focus */
+.hp-btn:focus-visible,
+.hp-chip:focus-visible,
+.hp-save:focus-visible,
+.hp-clear:focus-visible,
+.hp-profile-link:focus-visible,
+.hp-meta a:focus-visible,
+.hp-search-clear:focus-visible {
+  outline: 3px solid rgba(82, 95, 225, 0.5);
+  outline-offset: 2px;
+}
+
+/* Empty state */
+.hp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 64px 24px;
+  background: #fff;
+  border: 1px dashed var(--indigo-line);
+  border-radius: 24px;
+  text-align: center;
+}
+
+.hp-empty h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.hp-empty p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.hp-empty .hp-btn {
+  flex: 0 0 auto;
+  min-width: 160px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .hp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 @media (max-width: 768px) {
-    .hos-banner-content,
-  .partners-header,
-  .hos-buttons-wrapper,
-  .hospitals-grid
-   {
-    width: 90%;
+  .hp-banner {
+    min-height: 320px;
+    padding: 32px 0 100px;
+  }
+
+  .hp-banner-content {
+    text-align: center;
     margin: 0 auto;
-    padding: 20px;
   }
-}
-@media (max-width: 480px) {
-  .hos-banner-content,
-  .partners-header,
-  .hos-buttons-wrapper,
-  .hospitals-grid
-   {
-    width: 90%;
-    margin: 0 auto; 
-    padding: 20px;
+
+  .hp-banner-content p {
+    margin: 0 auto;
+    font-size: 16px;
   }
-}
-@media (max-width: 1024px) {
-  .hospitals-grid {
-    grid-template-columns: repeat(2, 1fr);
+
+  .hp-finder {
+    padding: 14px;
+    border-radius: 20px;
   }
-  .partners-header div {
-    padding-right: 0;
-  }
-}
-@media (max-width: 768px) {
-  .hospital-banner {
-    padding: 20px 15px;
-    justify-content: center;
-  }
-  .hos-banner-content {
-    margin-left: 0;
-    text-align: center;
-    max-width: 100%;
-  }
-  .partners-header {
+
+  .hp-finder-row {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-top: 20px;
-  }
-  .partners-header div {
-    padding-right: 0;
-    width: 100%;
-  }
-  .hos-buttons-wrapper {
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-  .country-box {
-    width: 180px;
-  }
-}
-@media (max-width: 480px) {
-  .hospitals-grid {
-    grid-template-columns: 1fr;
-  }
-  .hos-banner-content h1 {
-    font-size: 28px !important;
-  }
-  .hos-banner-content p {
-    font-size: 14px !important;
-  }
-  .hos-buttons-wrapper {
-    flex-wrap: wrap;
     gap: 10px;
   }
-  .country-box {
-    width: 100%;
+
+  .hp-select {
+    flex: 1 1 auto;
+  }
+
+  .hp-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hp-container {
+    padding: 0 16px;
+  }
+
+  .hp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-banner-content h1 {
+    font-size: 32px;
+  }
+
+  .hp-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-card,
+  .hp-card-media img,
+  .hp-btn,
+  .hp-save {
+    animation: none;
+    transition: none;
   }
 }

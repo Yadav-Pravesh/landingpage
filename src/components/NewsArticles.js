@@ -29,22 +29,25 @@ export default function NewsArticles() {
 
   return (
     <div className="newsarticles-page">
-      {/* ✅ Header + View All */}
+      {/* Header + View All */}
       <div className="newsarticles-header-row">
         <div className="newsarticles-header">
           <h2>Read News & Articles</h2>
           <p>
-            Learn from leading doctors and specialists through focused, digestible video content.
+            Learn from leading doctors and specialists through focused,
+            digestible video content.
           </p>
         </div>
         <button className="newsarticles-viewall">View All</button>
       </div>
 
-      {/* ✅ Department Buttons */}
-      <div className="newsarticles-buttons">
+      {/* Department Buttons */}
+      <div className="newsarticles-buttons" role="tablist">
         {departments.map((dept) => (
           <button
             key={dept}
+            role="tab"
+            aria-selected={activeDept === dept}
             className={`newsarticles-button ${activeDept === dept ? "active" : ""}`}
             onClick={() => setActiveDept(dept)}
           >
@@ -53,23 +56,27 @@ export default function NewsArticles() {
         ))}
       </div>
 
-      {/* ✅ 3 Articles in One Line */}
+      {/* Article cards */}
       <div className="newsarticles-row">
         {articles.map((article, index) => (
-          <div className="newsarticles-card" key={index}>
-            <img
-              src={article.img}
-              alt={article.title}
-              className="newsarticles-img"
-            />
+          <article className="newsarticles-card" key={index}>
+            <div className="newsarticles-media">
+              <img
+                src={article.img}
+                alt={article.title}
+                className="newsarticles-img"
+              />
+              <span className="newsarticles-tag">{activeDept}</span>
+            </div>
+
             <div className="newsarticles-info">
               <h3 className="newsarticles-title">{article.title}</h3>
-              <p className="newsarticles-description">
-                {article.description}
-                <span className="newsarticles-readmore">... Read More</span>
-              </p>
+              <p className="newsarticles-description">{article.description}</p>
+              <button className="newsarticles-readmore">
+                Read More<span aria-hidden="true">→</span>
+              </button>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>

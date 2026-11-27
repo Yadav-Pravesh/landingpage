@@ -1,63 +1,148 @@
 import React from "react";
 import "../styles/Footer.css";
-import { FaFacebookF, FaTelegramPlane, FaInstagram, FaDribbble } from "react-icons/fa";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaTwitter, // use FaXTwitter from "react-icons/fa6" if you want the new X logo
+  FaLinkedinIn,
+  FaYoutube,
+  FaWhatsapp,
+  FaTelegramPlane,
+} from "react-icons/fa";
 import { MdEmail, MdLanguage, MdPhone } from "react-icons/md";
 import logo from "../assets/Bizzario.png"; // Replace with your logo
 
+// Put your real profile links in `href`
+const SOCIALS = [
+  { name: "Facebook", icon: FaFacebookF, href: "#", className: "is-facebook" },
+  { name: "Instagram", icon: FaInstagram, href: "#", className: "is-instagram" },
+  { name: "Twitter", icon: FaTwitter, href: "#", className: "is-twitter" },
+  { name: "LinkedIn", icon: FaLinkedinIn, href: "#", className: "is-linkedin" },
+  { name: "YouTube", icon: FaYoutube, href: "#", className: "is-youtube" },
+  { name: "WhatsApp", icon: FaWhatsapp, href: "#", className: "is-whatsapp" },
+  { name: "Telegram", icon: FaTelegramPlane, href: "#", className: "is-telegram" },
+];
+
+const CONTACTS = [
+  {
+    label: "Phone Number",
+    value: "+91 5252525252",
+    href: "tel:+915252525252",
+    icon: MdPhone,
+    tone: "indigo",
+  },
+  {
+    label: "Email ID",
+    value: "rjvjs42@gmail.com",
+    href: "mailto:rjvjs42@gmail.com",
+    icon: MdEmail,
+    tone: "orange",
+  },
+  {
+    label: "Website",
+    value: "www.papayapalette.com",
+    href: "https://www.papayapalette.com",
+    icon: MdLanguage,
+    tone: "teal",
+  },
+];
+
+const COMPANY_LINKS = ["About Us", "FAQs", "Contact Us"];
+const USE_CASE_LINKS = ["Privacy Policy", "Terms of Use", "Legal"];
+
 const Footer = () => {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="footer-container">
       <div className="footer-top">
-        {/* Left Section */}
+        {/* Brand + socials */}
         <div className="footer-left">
-          <img src={logo} alt="Bizaario Logo" className="footer-logo" />
-          <p>
+          <span className="footer-logo-tile">
+            <img src={logo} alt="Bizaario Care" className="footer-logo" />
+          </span>
+          <p className="footer-about">
             High level experience in web design and development knowledge,
             producing quality work.
           </p>
-          <h4>Follow us</h4>
-          <div className="social-icons">
-            <FaFacebookF />
-            <FaTelegramPlane />
-            <FaInstagram />
-            <FaDribbble />
-          </div>
+
+          <h4 className="footer-heading">Follow us</h4>
+          <ul className="social-icons">
+            {SOCIALS.map(({ name, icon: Icon, href, className }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  title={name}
+                  className={`social-link ${className}`}
+                >
+                  <Icon aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Middle Section */}
+        {/* Contact */}
         <div className="footer-middle">
-          <p><MdPhone /> Phone Number</p>
-          <span>+91 5252525252</span>
-          <p><MdEmail /> Email ID</p>
-          <span>rjvjs42@gmail.com</span>
-          <p><MdLanguage /> Website</p>
-          <span>www.papayapalette.com</span>
+          <h4 className="footer-heading">Get in touch</h4>
+          <ul className="footer-contact-list">
+            {CONTACTS.map(({ label, value, href, icon: Icon, tone }) => (
+              <li key={label}>
+                <a href={href} className="footer-contact">
+                  <span className={`footer-contact-icon tone-${tone}`}>
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span className="footer-contact-text">
+                    <span className="footer-contact-label">{label}</span>
+                    <span className="footer-contact-value">{value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Company Links */}
-        <div className="footer-links">
-          <h4>Company</h4>
+        <nav className="footer-links" aria-label="Company">
+          <h4 className="footer-heading">Company</h4>
           <ul>
-            <li>About Us</li>
-            <li>FAQs</li>
-            <li>Contact Us</li>
+            {COMPANY_LINKS.map((item) => (
+              <li key={item}>
+                <a href="#">{item}</a>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
 
         {/* Use Cases Links */}
-        <div className="footer-links">
-          <h4>Use Cases</h4>
+        <nav className="footer-links" aria-label="Use cases">
+          <h4 className="footer-heading">Use Cases</h4>
           <ul>
-            <li>Privacy Policy</li>
-            <li>Terms of Use</li>
-            <li>Legal</li>
+            {USE_CASE_LINKS.map((item) => (
+              <li key={item}>
+                <a href="#">{item}</a>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
       </div>
 
       {/* Bottom Section */}
       <div className="footer-bottom">
-        <p>©2021 BIZAARIO CONNECT All Rights Reserved</p>
+        <p>©{year} BIZAARIO CONNECT. All Rights Reserved.</p>
+        <button
+          type="button"
+          className="footer-top-btn"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
     </footer>
   );

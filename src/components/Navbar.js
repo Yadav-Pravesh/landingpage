@@ -1,49 +1,73 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom"; // ✅ Link की जगह NavLink
+import React, { useState, useEffect } from "react";
+import { NavLink } from "react-router-dom";
 import "../styles/Navbar.css";
 import logo from "../assets/Bizzario.png";
 
+const LINKS = [
+  { to: "/", label: "Home", end: true },
+  { to: "/about", label: "About Us" },
+  { to: "/hospital-partners", label: "Hospital Partners" },
+  { to: "/medical-board", label: "Medical Board" },
+  { to: "/news-articles", label: "News & Articles" },
+  { to: "/contact", label: "Contact Us" },
+];
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // add shadow + shrink once the page is scrolled
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav className="navbar">
+    <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
       {/* Left Logo */}
       <div className="nav-left">
-        <NavLink to="/" onClick={() => setMenuOpen(false)}>
+        <NavLink to="/" onClick={closeMenu}>
           <img src={logo} alt="Bizaario Care Logo" className="logo" />
         </NavLink>
       </div>
 
-      {/* Hamburger Icon (Mobile) */}
-      <div
+      {/* Links + right section (one dropdown panel on mobile) */}
+      <div className={`nav-menu ${menuOpen ? "open" : ""}`}>
+        <ul className="nav-links">
+          {LINKS.map(({ to, label, end }) => (
+            <li key={to}>
+              <NavLink to={to} end={end} onClick={closeMenu}>
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+
+        <div className="nav-right">
+          <select className="language-select" aria-label="Language">
+            <option>English India</option>
+            <option>English US</option>
+          </select>
+          <button className="btn-login">Login</button>
+          <button className="btn-signup">Sign Up</button>
+        </div>
+      </div>
+
+      {/* Hamburger (mobile) */}
+      <button
         className={`hamburger ${menuOpen ? "active" : ""}`}
         onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle menu"
+        aria-expanded={menuOpen}
       >
         <span></span>
         <span></span>
         <span></span>
-      </div>
-
-      {/* Center Navigation Links */}
-      <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
-        <li><NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink></li>
-        <li><NavLink to="/about" onClick={() => setMenuOpen(false)}>About Us</NavLink></li>
-        <li><NavLink to="/hospital-partners" onClick={() => setMenuOpen(false)}>Hospital Partners</NavLink></li>
-        <li><NavLink to="/medical-board" onClick={() => setMenuOpen(false)}>Medical Board</NavLink></li>
-        <li><NavLink to="/news-articles" onClick={() => setMenuOpen(false)}>News & Articles</NavLink></li>
-        <li><NavLink to="/contact" onClick={() => setMenuOpen(false)}>Contact Us</NavLink></li>
-      </ul>
-
-      {/* Right Section */}
-      <div className="nav-right">
-        <select className="language-select">
-          <option>English India</option>
-          <option>English US</option>
-        </select>
-        <button className="btn-login">Login</button>
-        <button className="btn-signup">Sign Up</button>
-      </div>
+      </button>
     </nav>
   );
 }
