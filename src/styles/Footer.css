@@ -227,11 +227,15 @@ body {
   list-style: none;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links span {
   display: inline-block;
   color: var(--ft-text);
   font-size: 15px;
   text-decoration: none;
+}
+
+.footer-links a {
   transition: color 0.2s ease, transform 0.2s ease;
 }
 

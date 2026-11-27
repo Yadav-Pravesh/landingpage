@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "../styles/Footer.css";
 import {
   FaFacebookF,
@@ -47,7 +48,11 @@ const CONTACTS = [
   },
 ];
 
-const COMPANY_LINKS = ["About Us", "FAQs", "Contact Us"];
+const COMPANY_LINKS = [
+  { label: "About Us", to: "/about" },
+  { label: "FAQs" },
+  { label: "Contact Us", to: "/contact" },
+];
 const USE_CASE_LINKS = ["Privacy Policy", "Terms of Use", "Legal"];
 
 const Footer = () => {
@@ -111,7 +116,7 @@ const Footer = () => {
           <ul>
             {COMPANY_LINKS.map((item) => (
               <li key={item}>
-                <a href="#">{item}</a>
+                {item.to ? <Link to={item.to}>{item.label}</Link> : <span>{item.label}</span>}
               </li>
             ))}
           </ul>
@@ -123,7 +128,7 @@ const Footer = () => {
           <ul>
             {USE_CASE_LINKS.map((item) => (
               <li key={item}>
-                <a href="#">{item}</a>
+                <span>{item}</span>
               </li>
             ))}
           </ul>
